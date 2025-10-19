@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teams - Cyber Pashto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <h1>Cyber Pashto - Teams</h1>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="admin.html">Admin</a>
+                <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="teams-layout">
+            <!-- Teams List Sidebar -->
+            <aside class="teams-sidebar">
+                <h2>All Teams</h2>
+                <div id="teamsList" class="teams-list"></div>
+            </aside>
+
+            <!-- Team Details Main Content -->
+            <main class="team-details-container">
+                <div id="noTeamSelected" class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <h3>No Team Selected</h3>
+                    <p>Select a team from the list to view its details and members.</p>
+                </div>
+
+                <div id="teamDetails" class="team-details" style="display: none;">
+                    <div class="team-header">
+                        <div>
+                            <h2 id="detailTeamName"></h2>
+                            <p id="detailTeamDescription"></p>
+                        </div>
+                        <div class="team-stats">
+                            <span class="badge" id="memberCount">0 Members</span>
+                        </div>
+                    </div>
+
+                    <div class="members-grid" id="membersGrid"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Status Update Modal -->
+    <div id="statusModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3>Update Status</h3>
+                <span class="close" onclick="closeModal('statusModal')">&times;</span>
+            </div>
+            <div class="status-options">
+                <button class="status-btn status-available" onclick="updateMemberStatus('Available')">
+                    <span class="status-icon">✓</span> Available
+                </button>
+                <button class="status-btn status-busy" onclick="updateMemberStatus('Busy')">
+                    <span class="status-icon">●</span> Busy
+                </button>
+                <button class="status-btn status-leave" onclick="updateMemberStatus('On Leave')">
+                    <span class="status-icon">✕</span> On Leave
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
